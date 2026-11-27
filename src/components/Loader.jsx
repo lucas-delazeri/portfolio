@@ -1,12 +1,18 @@
-import { Html } from "@react-three/drei";
+import { useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
 
 const Loader = () => {
+  const ring = useRef(null)
+
+  useFrame((_, delta) => {
+    ring.current.rotation.z += delta * 2
+  })
+
   return (
-    <Html>
-        <div className="flex justify-center items-center">
-            <div className="w-20 h-20 border-2 border-opacity-20 border-blue-500 border-t-blue-500 rounded-full animate-spin"></div>
-        </div>
-    </Html>
+    <mesh ref={ring}>
+      <torusGeometry args={[0.7, 0.08, 16, 64]} />
+      <meshBasicMaterial color="#3b82f6" />
+    </mesh>
   )
 }
 
