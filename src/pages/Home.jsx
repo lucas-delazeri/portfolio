@@ -2,6 +2,7 @@ import { Canvas } from '@react-three/fiber'
 import { Suspense } from 'react'
 import { useGLTF, OrbitControls } from '@react-three/drei'
 import Loader from '../components/Loader'
+import SkyModel from '../assets/models/Sky'
 import islandScene from '../assets/3d/island.glb?url'
 
 const IslandModel = (props) => {
@@ -25,6 +26,7 @@ const Home = () => {
           <directionalLight position={[10, 10, 10]} intensity={1.5} />
           <ambientLight intensity={0.6} />
           <hemisphereLight skyColor="#b1e1ff" groundColor="#000000" intensity={0.01} />
+          <SkyModel />
           <IslandModel
             position={islandPosition}
             scale={islandScale}
