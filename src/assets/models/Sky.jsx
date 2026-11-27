@@ -1,10 +1,14 @@
 import { useGLTF } from '@react-three/drei'
+
 import skyScene from '../3d/sky.glb?url'
 
-const Sky = (props) => {
+const Sky = ({ rotationY }) => {
   const { scene } = useGLTF(skyScene)
+
   return (
-    <primitive object={scene} {...props} />
+    <group rotation={[0, rotationY, 0]}>
+      <primitive object={scene} />
+    </group>
   )
 }
 
