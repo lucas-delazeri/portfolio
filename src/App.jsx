@@ -4,7 +4,7 @@ import Navbar from "./components/Navbar";
 const App = () => {
   return (
     <div>
-        <h1 className="bs-slate-300/20">
+        <h1 className="bg-slate-300/20">
             <Router>
                 <Navbar />
                 <Routes>
