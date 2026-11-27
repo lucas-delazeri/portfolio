@@ -2,7 +2,7 @@ import { Canvas } from '@react-three/fiber'
 import { Suspense } from 'react'
 import { useGLTF, OrbitControls } from '@react-three/drei'
 import Loader from '../components/Loader'
-import SkyModel from '../assets/models/Sky'
+import SkyModel from '../assets/models/sky'
 import islandScene from '../assets/3d/island.glb?url'
 
 const IslandModel = (props) => {
