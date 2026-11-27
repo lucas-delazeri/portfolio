@@ -3,6 +3,7 @@ import { Suspense } from 'react'
 import { useGLTF, OrbitControls } from '@react-three/drei'
 import Loader from '../components/Loader'
 import SkyModel from '../assets/models/sky'
+import Plane from '../assets/models/plane'
 import islandScene from '../assets/3d/island.glb?url'
 
 const IslandModel = (props) => {
@@ -32,6 +33,7 @@ const Home = () => {
             scale={islandScale}
             rotation={islandRotation}
           />
+          <Plane />
         </Suspense>
         <OrbitControls />
       </Canvas>
