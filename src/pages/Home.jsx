@@ -106,6 +106,12 @@ const Home = () => {
   const [isScrolling, setIsScrolling] = useState(false)
   const [skyRotation, setSkyRotation] = useState(0)
 
+  const planeScrollPosition = [
+    planePosition[0],
+    planePosition[1] + scrollProgress * 4.5,
+    planePosition[2],
+  ]
+
   return (
     <section className="relative h-[200vh] w-full">
       <div className="sticky top-0 h-screen w-full">
@@ -136,7 +142,7 @@ const Home = () => {
               isScrolling={isScrolling}
               isRotating={isRotating}
               planeScale={planeScale}
-              planePosition={planePosition}
+              planePosition={planeScrollPosition}
               rotation={[0, 20, 0]}
             />
           </Suspense>
