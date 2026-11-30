@@ -12,10 +12,6 @@ const Plane = ({ isRotating, isScrolling, scrollProgress = 0, ...props }) => {
     const flight = actions['Take 001']
     if (isRotating || isScrolling) flight.reset().play()
 
-    if (isScrolling) {
-
-    }
-
     else flight.stop()
   }, [isRotating, isScrolling, actions])
 
