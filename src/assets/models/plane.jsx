@@ -1,23 +1,87 @@
+import { useFrame } from '@react-three/fiber'
 import planeScene from '../3d/plane.glb'
 import { useGLTF } from '@react-three/drei'
 import { useAnimations } from '@react-three/drei'
 
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 
-const Plane = ({ isRotating, isScrolling, scrollProgress = 0, ...props }) => {
+const FLIGHT_DURATION = 1.3
+
+const Plane = ({
+  isRotating,
+  isFlyingToProjects,
+  onFlightComplete,
+  scrollProgress = 0,
+  ...props
+}) => {
   const { scene, animations } = useGLTF(planeScene)
   const { actions } = useAnimations(animations, scene)
+  const planeRef = useRef(null)
+  const flightStartTime = useRef(null)
+  const flightStartTransform = useRef(null)
+  const flightCompleted = useRef(false)
 
   useEffect(() => {
     const flight = actions['Take 001']
-    if (isRotating || isScrolling) flight.reset().play()
+    if (isRotating || isFlyingToProjects) flight.reset().play()
 
     else flight.stop()
-  }, [isRotating, isScrolling, actions])
+  }, [isRotating, isFlyingToProjects, actions])
+
+  useFrame(({ clock }) => {
+    const plane = planeRef.current
+
+    if (!plane || !isFlyingToProjects) {
+      flightStartTime.current = null
+      flightStartTransform.current = null
+      flightCompleted.current = false
+      return
+    }
+
+    if (flightStartTime.current === null) {
+      flightStartTime.current = clock.elapsedTime
+      flightStartTransform.current = {
+        position: plane.position.clone(),
+        rotation: plane.rotation.clone(),
+      }
+    }
+
+    const progress = Math.min(
+      (clock.elapsedTime - flightStartTime.current) / FLIGHT_DURATION,
+      1,
+    )
+    const easedProgress = progress * progress * (3 - 2 * progress)
+    const start = flightStartTransform.current
+
+    plane.position.set(
+      start.position.x,
+      start.position.y - easedProgress * 3.5,
+      start.position.z + easedProgress * 3,
+    )
+    plane.rotation.set(
+      start.rotation.x + easedProgress * (Math.PI / 3),
+      start.rotation.y - easedProgress * (Math.PI / 3),
+      start.rotation.z,
+    )
+
+    if (progress === 1 && !flightCompleted.current) {
+      flightCompleted.current = true
+      if (onFlightComplete) onFlightComplete()
+    }
+  })
 
   const { planeScale, planePosition, rotation } = props
   const pitch = scrollProgress * (Math.PI / 12)
-  return <primitive object={scene} position={planePosition} scale={planeScale} rotation={[rotation[0] - pitch, rotation[1], rotation[2] - pitch]} />
+
+  return (
+    <primitive
+      ref={planeRef}
+      object={scene}
+      position={planePosition}
+      scale={planeScale}
+      rotation={[rotation[0] - pitch, rotation[1], rotation[2] - pitch]}
+    />
+  )
 }
 
 export default Plane

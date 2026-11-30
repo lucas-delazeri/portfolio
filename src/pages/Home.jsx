@@ -1,6 +1,7 @@
 import { Canvas } from '@react-three/fiber'
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { Center, useGLTF } from '@react-three/drei'
+import { useNavigate } from 'react-router-dom'
 import Loader from '../components/Loader'
 import HomeInfo from '../components/HomeInfo'
 import SkyModel from '../assets/models/Sky'
@@ -70,10 +71,12 @@ const IslandModel = ({ isRotating, scrollProgress, setIsRotating, setSkyRotation
 }
 
 const Home = () => {
+  const navigate = useNavigate()
   const isMobile = window.innerWidth < 768
   const islandScale = isMobile ? [0.9, 0.9, 0.9] : [1, 1, 1]
   const [scrollProgress, setScrollProgress] = useState(0)
   const [currentStage, setCurrentStage] = useState(0)
+  const [isFlyingToProjects, setIsFlyingToProjects] = useState(false)
 
   useEffect(() => {
     const updateScrollProgress = () => {
@@ -82,8 +85,7 @@ const Home = () => {
 
     window.addEventListener('scroll', updateScrollProgress)
     updateScrollProgress()
-    setIsScrolling(true)
-    
+
     return () => window.removeEventListener('scroll', updateScrollProgress)
   }, [])
 
@@ -103,7 +105,6 @@ const Home = () => {
 
   const [planeScale, planePosition] = adjustPlaneForScreenSize()
   const [isRotating, setIsRotating] = useState(false)
-  const [isScrolling, setIsScrolling] = useState(false)
   const [skyRotation, setSkyRotation] = useState(0)
 
   const planeScrollPosition = [
@@ -112,11 +113,23 @@ const Home = () => {
     planePosition[2],
   ]
 
+  const handleVisitPortfolio = (event) => {
+    event.preventDefault()
+    if (!isFlyingToProjects) setIsFlyingToProjects(true)
+  }
+
+  const handleFlightComplete = () => navigate('/projects')
+
   return (
     <section className="relative h-[200vh] w-full">
       <div className="sticky top-0 h-screen w-full">
         <div className="absolute top-28 left-0 right-0 z-10 flex items-center justify-center">
-          {currentStage && <HomeInfo currentStage={currentStage}/>}
+          {currentStage && (
+            <HomeInfo
+              currentStage={currentStage}
+              onVisitPortfolio={handleVisitPortfolio}
+            />
+          )}
         </div>
         <Canvas
           className={`w-full h-screen bg-transparent ${isRotating ? 'cursor-grabbing' : 'cursor-grab'}  `}
@@ -139,8 +152,9 @@ const Home = () => {
             />
             <Plane
               scrollProgress={scrollProgress}
-              isScrolling={isScrolling}
               isRotating={isRotating}
+              isFlyingToProjects={isFlyingToProjects}
+              onFlightComplete={handleFlightComplete}
               planeScale={planeScale}
               planePosition={planeScrollPosition}
               rotation={[0, 20, 0]}
