@@ -7,10 +7,14 @@ import { useEffect, useRef } from 'react'
 
 const FLIGHT_DURATION = 1.3
 
+const easeInOut = (value) => value * value * (3 - 2.35 * value)
+
 const Plane = ({
   isRotating,
   isFlyingToProjects,
   onFlightComplete,
+  flightPath = 'dive',
+  flightDestination,
   scrollProgress = 0,
   ...props
 }) => {
@@ -23,10 +27,10 @@ const Plane = ({
 
   useEffect(() => {
     const flight = actions['Take 001']
-    if (isRotating || isFlyingToProjects) flight.reset().play()
+    if (isRotating || (isFlyingToProjects && flightPath !== 'vertical')) flight.reset().play()
 
     else flight.stop()
-  }, [isRotating, isFlyingToProjects, actions])
+  }, [isRotating, isFlyingToProjects, flightPath, actions])
 
   useFrame(({ clock }) => {
     const plane = planeRef.current
@@ -46,26 +50,35 @@ const Plane = ({
       }
     }
 
-    const progress = Math.min(
-      (clock.elapsedTime - flightStartTime.current) / FLIGHT_DURATION,
-      1,
-    )
-    const easedProgress = progress * progress * (3 - 2 * progress)
+    const duration = flightPath === 'vertical' ? 2.3 : FLIGHT_DURATION
+    const progress = Math.min((clock.elapsedTime - flightStartTime.current) / duration, 1)
     const start = flightStartTransform.current
 
-    plane.position.set(
-      start.position.x,
-      start.position.y - easedProgress * 3.5,
-      start.position.z + easedProgress * 3,
-    )
-    plane.rotation.set(
-      start.rotation.x + easedProgress * (Math.PI / 3),
-      start.rotation.y - easedProgress * (Math.PI / 3),
-      start.rotation.z,
-    )
+    if (flightPath === 'vertical' && flightDestination) {
+      const easedProgress = easeInOut(progress)
+      plane.position.set(
+        start.position.x,
+        start.position.y + (flightDestination[1] - start.position.y) * easedProgress,
+        start.position.z,
+      )
+      plane.rotation.copy(start.rotation)
+    } else {
+      const easedProgress = easeInOut(progress)
+      plane.position.set(
+        start.position.x,
+        start.position.y - easedProgress * 3.5,
+        start.position.z + easedProgress * 3,
+      )
+      plane.rotation.set(
+        start.rotation.x + easedProgress * (Math.PI / 3),
+        start.rotation.y - easedProgress * (Math.PI / 3),
+        start.rotation.z,
+      )
+    }
 
     if (progress === 1 && !flightCompleted.current) {
       flightCompleted.current = true
+      if (flightPath === 'vertical') actions['Take 001'].reset().play()
       if (onFlightComplete) onFlightComplete()
     }
   })
