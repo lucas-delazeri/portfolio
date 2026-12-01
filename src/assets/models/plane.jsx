@@ -6,6 +6,7 @@ import { useAnimations } from '@react-three/drei'
 import { useEffect, useRef } from 'react'
 
 const FLIGHT_DURATION = 1.3
+const DIVE_PITCH = Math.PI / 3
 
 const easeInOut = (value) => value * value * (3 - 2.35 * value)
 
@@ -56,12 +57,17 @@ const Plane = ({
 
     if (flightPath === 'vertical' && flightDestination) {
       const easedProgress = easeInOut(progress)
+      const rotationProgress = progress * progress * (3 - 2 * progress)
       plane.position.set(
         start.position.x,
         start.position.y + (flightDestination[1] - start.position.y) * easedProgress,
         start.position.z,
       )
-      plane.rotation.copy(start.rotation)
+      plane.rotation.set(
+        start.rotation.x + (1 - rotationProgress) * DIVE_PITCH,
+        start.rotation.y,
+        start.rotation.z,
+      )
     } else {
       const easedProgress = easeInOut(progress)
       plane.position.set(
@@ -70,8 +76,8 @@ const Plane = ({
         start.position.z + easedProgress * 3,
       )
       plane.rotation.set(
-        start.rotation.x + easedProgress * (Math.PI / 3),
-        start.rotation.y - easedProgress * (Math.PI / 3),
+        start.rotation.x + easedProgress * DIVE_PITCH,
+        start.rotation.y - easedProgress * DIVE_PITCH,
         start.rotation.z,
       )
     }
