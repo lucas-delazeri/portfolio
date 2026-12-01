@@ -76,7 +76,7 @@ const Home = () => {
   const islandScale = isMobile ? [0.9, 0.9, 0.9] : [1, 1, 1]
   const [scrollProgress, setScrollProgress] = useState(0)
   const [currentStage, setCurrentStage] = useState(0)
-  const [isFlyingToProjects, setIsFlyingToProjects] = useState(false)
+  const [destinationRoute, setDestinationRoute] = useState(null)
 
   useEffect(() => {
     const updateScrollProgress = () => {
@@ -113,12 +113,19 @@ const Home = () => {
     planePosition[2],
   ]
 
-  const handleVisitPortfolio = (event) => {
+  const handleVisitAbout = (event) => {
     event.preventDefault()
-    if (!isFlyingToProjects) setIsFlyingToProjects(true)
+    if (!destinationRoute) setDestinationRoute('/about')
   }
 
-  const handleFlightComplete = () => navigate('/projects')
+  const handleVisitPortfolio = (event) => {
+    event.preventDefault()
+    if (!destinationRoute) setDestinationRoute('/projects')
+  }
+
+  const handleFlightComplete = () => {
+    if (destinationRoute) navigate(destinationRoute)
+  }
 
   return (
     <section className="relative h-[200vh] w-full">
@@ -127,6 +134,7 @@ const Home = () => {
           {currentStage && (
             <HomeInfo
               currentStage={currentStage}
+              onVisitAbout={handleVisitAbout}
               onVisitPortfolio={handleVisitPortfolio}
             />
           )}
@@ -153,7 +161,7 @@ const Home = () => {
             <Plane
               scrollProgress={scrollProgress}
               isRotating={isRotating}
-              isFlyingToProjects={isFlyingToProjects}
+              isFlyingToDestination={Boolean(destinationRoute)}
               onFlightComplete={handleFlightComplete}
               planeScale={planeScale}
               planePosition={planeScrollPosition}

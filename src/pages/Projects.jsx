@@ -51,7 +51,7 @@ const Projects = () => {
             <hemisphereLight skyColor="#b1e1ff" groundColor="#000000" intensity={0.01} />
             <SkyModel rotationY={0} />
             <Plane
-              isFlyingToProjects
+              isFlyingToDestination
               flightPath="vertical"
               flightDestination={planeDestination}
               planeScale={planeScale}

@@ -19,13 +19,6 @@ const renderContent = {
       A Software Developer
     </h1>
   ),
-  2: (
-    <InfoBox 
-      text="Worked on a company and picked up many skills along the way"  
-      link="/about"  
-      btnText="Learn more"
-    />
-  ),
   4: (
     <InfoBox 
       text="Need a project done or looking for a deve? I'm just a few keystrokes away"  
@@ -35,7 +28,18 @@ const renderContent = {
   ),
 }
 
-const HomeInfo = ({ currentStage, onVisitPortfolio }) => {
+const HomeInfo = ({ currentStage, onVisitAbout, onVisitPortfolio }) => {
+  if (currentStage === 2) {
+    return (
+      <InfoBox
+        text="Worked on a company and picked up many skills along the way"
+        link="/about"
+        btnText="Learn more"
+        onClick={onVisitAbout}
+      />
+    )
+  }
+
   if (currentStage === 3) {
     return (
       <InfoBox

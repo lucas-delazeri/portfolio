@@ -11,7 +11,7 @@ const easeInOut = (value) => value * value * (3 - 2.35 * value)
 
 const Plane = ({
   isRotating,
-  isFlyingToProjects,
+  isFlyingToDestination,
   onFlightComplete,
   flightPath = 'dive',
   flightDestination,
@@ -27,15 +27,15 @@ const Plane = ({
 
   useEffect(() => {
     const flight = actions['Take 001']
-    if (isRotating || (isFlyingToProjects && flightPath !== 'vertical')) flight.reset().play()
+    if (isRotating || (isFlyingToDestination && flightPath !== 'vertical')) flight.reset().play()
 
     else flight.stop()
-  }, [isRotating, isFlyingToProjects, flightPath, actions])
+  }, [isRotating, isFlyingToDestination, flightPath, actions])
 
   useFrame(({ clock }) => {
     const plane = planeRef.current
 
-    if (!plane || !isFlyingToProjects) {
+    if (!plane || !isFlyingToDestination) {
       flightStartTime.current = null
       flightStartTransform.current = null
       flightCompleted.current = false
@@ -66,7 +66,7 @@ const Plane = ({
       const easedProgress = easeInOut(progress)
       plane.position.set(
         start.position.x,
-        start.position.y - easedProgress * 3.5,
+        start.position.y - easedProgress * 12,
         start.position.z + easedProgress * 3,
       )
       plane.rotation.set(
