@@ -63,7 +63,7 @@ const Projects = () => {
       </div>
       <div className="pointer-events-none absolute inset-0 z-10 hidden lg:block">
         <div className="pointer-events-auto absolute bottom-4 left-[36%] right-6 top-16 flex flex-col">
-          <h2 className="mb-3 text-center text-2xl font-bold text-slate-900">Projects</h2>
+          <h2 className="mb-3 text-center w-fit text-5xl font-bold text-white [text-shadow:_0_2px_8px_rgb(0_0_0_/_80%)]">Projects</h2>
           <div className="grid min-h-0 flex-1 grid-cols-2 content-start gap-3 overflow-y-auto pr-2">
             {projects.map((project) => (
               <ProjectCard key={project.name} {...project} compact />

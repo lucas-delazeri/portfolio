@@ -1,6 +1,6 @@
 const ProjectCard = ({ name, category, description, icon, iconClassName = '', githubUrl, compact = false }) => (
   <article
-    className={`group relative h-full rounded-2xl border border-white/70 bg-white/90 shadow-xl shadow-slate-900/10 transition duration-300 hover:-translate-y-1 hover:bg-white ${
+    className={`group relative top-10 h-full rounded-2xl border border-white/70 bg-white/90 shadow-xl shadow-slate-900/10 transition duration-300 hover:-translate-y-1 hover:bg-white ${
       compact ? 'p-3 pb-8' : 'p-6 pb-10'
     }`}
   >
