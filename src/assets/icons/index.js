@@ -27,6 +27,8 @@ import contact from './contact.svg'
 import soundon from './soundon.png'
 import soundoff from './soundoff.png'
 import graduation_cap from './graduation_cap.svg'
+import chef from './chef.png'
+import url from './url.png'
 
 export {
     css,
@@ -57,5 +59,7 @@ export {
     contact,
     soundon,
     soundoff,
-    graduation_cap
+    graduation_cap,
+    chef,
+    url
 }

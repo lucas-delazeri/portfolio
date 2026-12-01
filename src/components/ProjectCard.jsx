@@ -1,4 +1,4 @@
-const ProjectCard = ({ name, category, description, icon, githubUrl, compact = false }) => (
+const ProjectCard = ({ name, category, description, icon, iconClassName = '', githubUrl, compact = false }) => (
   <article
     className={`group relative h-full rounded-2xl border border-white/70 bg-white/90 shadow-xl shadow-slate-900/10 transition duration-300 hover:-translate-y-1 hover:bg-white ${
       compact ? 'p-3 pb-8' : 'p-6 pb-10'
@@ -10,7 +10,7 @@ const ProjectCard = ({ name, category, description, icon, githubUrl, compact = f
           compact ? 'h-10 w-10 rounded-lg p-2' : 'h-14 w-14 rounded-xl p-3'
         }`}
       >
-        <img src={icon} alt="" className="h-full w-full object-contain" />
+        <img src={icon} alt="" className={`h-full w-full object-contain ${iconClassName}`} />
       </div>
       <span
         className={`rounded-full bg-sky-100 font-semibold uppercase tracking-wide text-sky-800 ${

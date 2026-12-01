@@ -4,7 +4,7 @@ import SkyModel from '../assets/models/Sky'
 import Loader from '../components/Loader'
 import Plane from '../assets/models/plane'
 import ProjectCard from '../components/ProjectCard'
-import { car, estate, pricewise, snapgram, summiz, graduation_cap } from '../assets/icons'
+import { car, estate, pricewise, graduation_cap, chef, url } from '../assets/icons'
 
 const projects = [
   {
@@ -15,34 +15,20 @@ const projects = [
     githubUrl: 'https://github.com/lucas-delazeri/CampusHub',
   },
   {
-    name: 'Snapgram',
+    name: 'CookIn',
     category: 'Photo sharing',
-    description: 'An image-sharing experience for discovering creators and engaging with posts.',
-    icon: snapgram,
+    description: 'CookIn is a simple app for creating and managing personal recipes. Beyond the core features already developed, a future goal is to build an active community around it—a space where users can connect, share their own personal recipes, discover new culinary ideas, and exchange experiences.',
+    icon: chef,
+    iconClassName: 'invert',
+    githubUrl: 'https://github.com/lucas-delazeri/CookIn',
   },
   {
-    name: 'Summiz',
-    category: 'AI',
-    description: 'An AI-powered tool that turns long articles into concise summaries.',
-    icon: summiz,
-  },
-  {
-    name: 'Pricewise',
-    category: 'Price tracking',
-    description: 'A product price tracker for monitoring changes and finding better deals.',
-    icon: pricewise,
-  },
-  {
-    name: 'Car',
-    category: 'Automotive',
-    description: 'A vehicle discovery experience for exploring cars and rental options.',
-    icon: car,
-  },
-  {
-    name: 'Estate',
-    category: 'Real estate',
-    description: 'A real estate browsing experience for discovering properties.',
-    icon: estate,
+    name: 'Url Shortner',
+    category: 'web',
+    description: 'Shorten long URLs and share short links. The project uses HTML, CSS, and JavaScript for the frontend, Node.js and Express for the API, and MongoDB to store the links.',
+    icon: url,
+    iconClassName: 'invert',
+    githubUrl: 'https://github.com/lucas-delazeri/url-shortner'
   },
 ]
 
